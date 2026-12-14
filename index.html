@@ -258,8 +258,28 @@
     outline: none;
     border-color: #D4AF37;
   }
+  /* ---- Визуални подобрения ---- */
+  /* Радио/чекбокс в калкулатора: без разтягане от общите стилове за input */
+  .calc-input input[type="radio"],.calc-input input[type="checkbox"]{width:18px;height:18px;padding:0;margin:0;flex:0 0 auto;accent-color:#D4AF37;cursor:pointer}
+  .calc-radio-group{justify-content:center;align-items:center;font-size:.95rem;color:#333}
+  /* По-широк калкулатор, еднаква ширина на полета, резултат и история */
+  .calc-input{max-width:380px}
+  .calc-input input.calc-notes{font-size:1rem;padding:14px 16px}
+  .calc-result{max-width:380px;margin-left:auto;margin-right:auto}
+  .history{max-width:380px}
+  /* Стрелка за падащите менюта (appearance:none я премахваше) */
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231A1A1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  select,.calc-input select{padding-right:42px}
+  /* + когато е затворено, − когато е отворено */
+  .accordion-header::after{content:"+"}
+  .accordion:has(> .accordion-content.open) > .accordion-header::after{content:"−"}
+  .accordion-header:focus-visible{outline:3px solid #F4D03F;outline-offset:-3px}
   @media(max-width:600px){
-    .box-item img{width:130px;height:130px}
+    .calc-input,.calc-result,.history{max-width:100%}
+    .calc-input input,.calc-input select,.calc-input input.calc-notes{font-size:1rem;padding:14px}
+    .calc-input select{padding-right:40px}
+    .cart-icon{width:46px;height:46px;top:10px;right:10px}
+    .cart-icon svg{width:24px;height:24px}    .box-item img{width:130px;height:130px}
     .accordion-header{font-size:1.25rem;padding:16px}
     .main-title{font-size:1.8rem}
     .dds{font-size:1rem}
@@ -862,7 +882,6 @@
 </div>
         <h3>Кутии и механизми</h3>
         <div class="box-gallery">
-          <div class="box-gallery">
           <div class="box-item"><img src="https://i.imgur.com/DBgYRg6.jpg" alt="Бял"><p>Бял</p></div>
           <div class="box-item"><img src="https://i.imgur.com/SQD4m0s.jpg" alt="Кафяв"><p>Кафяв</p></div>
           <div class="box-item"><img src="https://i.imgur.com/gw8QVzk.jpg" alt="Антрацит"><p>Антрацит</p></div>
