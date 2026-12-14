@@ -575,8 +575,8 @@
               <option value="Baskili Zebra PLS">Baskili Zebra PLS</option>
               <option value="Blackout">Blackout</option>
               <option value="Keten Baskili">Keten Baskili</option>
-              <option value="Peimo">Peimo</option>
-              <option value="Nordem">Nordem</option>
+              <option value="Pelmo">Pelmo</option>
+              <option value="Nordern">Nordern</option>
               <option value="Biel Blackout">Biel Blackout</option>
               <option value="Bonn Blackout">Bonn Blackout</option>
             </select>
@@ -612,7 +612,7 @@
     <tr><td>1</td><td>1.0</td><td>Eco Series, Modern Decor</td></tr>
     <tr><td>2</td><td>1.2</td><td>Charm GE, GK, AS</td></tr>
     <tr><td>3</td><td>1.3</td><td>St.Galen, Montaro, Urban, Rare, Keten, Craft, Raw, Naturel, Tiffany, Piritli, Bamboo Curtain, New Wave Versa, Best, Arbon, Kugel</td></tr>
-    <tr><td>4</td><td>1.4</td><td>Passion, Imagine, Eden, Pearl, Smart, Passion</td></tr>
+    <tr><td>4</td><td>1.4</td><td>Passion, Imagine, Eden, Pearl, Smart</td></tr>
     <tr><td>5</td><td>1.6</td><td>Baskili Zebra TD, Baskili Zebra PLS</td></tr>
     <tr><td>6</td><td>1.65</td><td>Blackout, Keten Baskili, Pelmo, Nordern</td></tr>
     <tr><td>7</td><td>1.75</td><td>Biel Blackout, Bonn Blackout</td></tr>
@@ -854,7 +854,7 @@
     <tr><td>1</td><td>Eco Series, Modern Décor</td><td>1</td><td>1.05</td><td>1.05</td><td>1.3</td><td>1.3</td></tr>
     <tr><td>2</td><td>Charm GE,GK,AS</td><td>1.1</td><td>1.15</td><td>1.15</td><td>1.4</td><td>1.4</td></tr>
     <tr><td>3</td><td>St.Galen, Montana, Urban, Rare, Keten Craft, Raw, Nature, Tiffany, Piriti, Bamboo Curtain, New Wave, Versa, Best, Arbon</td><td>1.2</td><td>1.25</td><td>1.25</td><td>1.5</td><td>1.5</td></tr>
-    <tr><td>4</td><td>Passion, Imagine, Eden, Pearl, Smart, Passion</td><td>1.3</td><td>1.35</td><td>1.35</td><td>1.6</td><td>1.6</td></tr>
+    <tr><td>4</td><td>Passion, Imagine, Eden, Pearl, Smart</td><td>1.3</td><td>1.35</td><td>1.35</td><td>1.6</td><td>1.6</td></tr>
     <tr><td>5</td><td>Baskili Zebra TD, Baskili Zebra PL5</td><td>1.4</td><td>1.45</td><td>1.45</td><td>1.7</td><td>1.7</td></tr>
     <tr><td>6</td><td>Blackout, Keten Baskili, Pelmo, Nordern</td><td>1.5</td><td>1.55</td><td>1.55</td><td>1.8</td><td>1.8</td></tr>
     <tr><td>7</td><td>Biel Blackout, Bonn Blackout</td><td>1.6</td><td>1.65</td><td>1.65</td><td>1.9</td><td>1.9</td></tr>
@@ -1080,7 +1080,7 @@
               <option value="Baskili Zebra PLS">Baskili Zebra PLS</option>
               <option value="Blackout">Blackout</option>
               <option value="Keten Baskili">Keten Baskili</option>
-              <option value="Peimo">Peimo</option>
+              <option value="Pelmo">Pelmo</option>
               <option value="Nordern">Nordern</option>
               <option value="Biel Blackout">Biel Blackout</option>
               <option value="Bonn Blackout">Bonn Blackout</option>
@@ -1167,8 +1167,8 @@
         <div class="calculator">
           <h3>Калкулатор за Ролетни щори</h3>
           <div class="calc-input">
-            <input type="number" id="roletni-width" placeholder="Ширина (см)" min="1" oninput="handleRoletniWidthChange()">
-            <input type="number" id="roletni-height" placeholder="Височина (см)" min="1" oninput="handleRoletniHeightChange()">
+            <input type="number" id="roletni-width" placeholder="Ширина (см)" min="1">
+            <input type="number" id="roletni-height" placeholder="Височина (см)" min="1">
             <select id="roletni-series">
               <option value="" disabled selected>Изберете серия...</option>
               <option value="yildiz_m">YILDIZ SERİSİ (Mat Polyester)</option>
@@ -1249,8 +1249,8 @@
         <div class="calculator">
           <h3>Калкулатор за Щора "Ден и Нощ"</h3>
           <div class="calc-input">
-            <input type="number" id="day-night-width" placeholder="Ширина (см)" min="1" oninput="handleDayNightWidthChange()">
-            <input type="number" id="day-night-height" placeholder="Височина (см)" min="1" oninput="handleDayNightHeightChange()">
+            <input type="number" id="day-night-width" placeholder="Ширина (см)" min="1">
+            <input type="number" id="day-night-height" placeholder="Височина (см)" min="1">
             <select id="day-night-series">
               <option value="" disabled selected>Изберете серия...</option>
               <option value="eco">ECO SERİSİ</option>
@@ -1720,6 +1720,19 @@
   <script>
     // Cart functionality
     let cart = [];
+
+    // Екраниране на текст преди вмъкване в HTML (бележки, имена, детайли)
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function renderDetailsHtml(details) {
+      return Object.entries(details || {}).map(([key, val]) => `<strong>${escapeHtml(key)}:</strong> ${escapeHtml(val)}`).join('<br>');
+    }
     
     function toggleCart() {
       const sidebar = document.getElementById("cartSidebar");
@@ -1833,12 +1846,12 @@
           const itemTotal = item.price * item.quantity;
           total += itemTotal;
           const detailsHtml = Object.keys(item.details).length > 0 
-            ? `<div class="cart-item-details">${Object.entries(item.details).map(([key, val]) => `<strong>${key}:</strong> ${val}`).join('<br>')}</div>`
+            ? `<div class="cart-item-details">${renderDetailsHtml(item.details)}</div>`
             : '';
           return `
             <div class="cart-item">
               <div class="cart-item-header">
-                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-title">${escapeHtml(item.name)}</div>
                 <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
               </div>
               ${detailsHtml}
@@ -1898,11 +1911,11 @@
       itemsSummary.innerHTML = cart.map(item => {
         const itemTotal = item.price * item.quantity;
         const detailsHtml = Object.keys(item.details).length > 0 
-          ? `<div class="order-item-summary-details">${Object.entries(item.details).map(([key, val]) => `<strong>${key}:</strong> ${val}`).join('<br>')}</div>`
+          ? `<div class="order-item-summary-details">${renderDetailsHtml(item.details)}</div>`
           : '';
         return `
           <div class="order-item-summary">
-            <div class="order-item-summary-title">${item.name} x ${item.quantity}</div>
+            <div class="order-item-summary-title">${escapeHtml(item.name)} x ${item.quantity}</div>
             ${detailsHtml}
             <div class="order-item-summary-price">${itemTotal.toFixed(2)} €</div>
           </div>
@@ -2047,22 +2060,13 @@ ${itemsList}
           "(Ако не, поръчката няма да бъде изпратена)"
         );
         
+        // Поръчката НЕ е изпратена автоматично – не показваме "успех" и не чистим кошницата.
+        // Клиентът я изпраща сам от имейл клиента си; формата остава отворена, ако има проблем.
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Изпрати поръчка";
         if (useMailto) {
           window.location.href = mailtoLink;
-          // След това все пак показваме успешно съобщение
-          document.getElementById("orderFormContainer").style.display = "none";
-          document.getElementById("orderSuccess").classList.add("show");
-          setTimeout(() => {
-            clearCart(true);
-            closeOrderModal();
-            const cartSidebar = document.getElementById("cartSidebar");
-            if (cartSidebar && cartSidebar.classList.contains("open")) {
-              toggleCart();
-            }
-          }, 3000);
-        } else {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Изпрати поръчка";
+          alert("Отворихме имейл клиента ви. Поръчката е изпратена едва след като изпратите имейла оттам.");
         }
       });
     }
@@ -2202,8 +2206,10 @@ ${itemsList}
       "Baskili Zebra PLS": 1.6,
       "Blackout": 1.65,
       "Keten Baskili": 1.65,
-      "Peimo": 1.65,
-      "Nordem": 1.65,
+      "Pelmo": 1.65,
+      "Nordern": 1.65,
+      "Peimo": 1.65,  // старо изписване (съвместимост)
+      "Nordem": 1.65, // старо изписване (съвместимост)
       "Biel Blackout": 1.75,
       "Bonn Blackout": 1.75
     };
@@ -3438,11 +3444,6 @@ ${itemsList}
       const hist = document.getElementById("dnn-plus-history");
       hist.innerHTML = "<strong>Последни резултати:</strong><br>" + dnnPlusHistory.slice().reverse().join("<br>");
     }
-    function handleRoletniWidthChange() {}
-    
-    function handleRoletniHeightChange() {}
-    function handleDayNightWidthChange() {}
-    function handleDayNightHeightChange() {}
     
     function calculateRoletni() {
       const widthIn = parseFloat(document.getElementById("roletni-width").value);
@@ -4326,61 +4327,6 @@ ${itemsList}
       return 0;
     }
     
-    /* 
-    // Visualize ламели
-    function visualizeLameli(count, width) {
-      const visualizationDiv = document.getElementById("perde-lameli-visualization");
-      const countSpan = document.getElementById("perde-lameli-count");
-      const containerDiv = document.getElementById("perde-lameli-container");
-      
-      if (!visualizationDiv || !countSpan || !containerDiv) return;
-      
-      if (count <= 0) {
-        visualizationDiv.style.display = "none";
-        resetLamelaColors();
-        return;
-      }
-      
-      // Update count
-      countSpan.textContent = count;
-      
-      // Clear container
-      containerDiv.innerHTML = "";
-      
-      if (!Array.isArray(lamelaColors)) {
-        lamelaColors = [];
-      }
-      lamelaColors = lamelaColors.slice(0, count);
-      while (lamelaColors.length < count) {
-        lamelaColors.push(null);
-      }
-      
-      // Create visual representation of each ламел
-      // Calculate approximate width per ламел
-      const widthPerLamela = (width / count).toFixed(1);
-      
-      for (let i = 1; i <= count; i++) {
-        const lamelaDiv = document.createElement("div");
-        lamelaDiv.className = "lamela-item";
-        lamelaDiv.title = `Ламел ${i} • ~${widthPerLamela} см`;
-        const index = i - 1;
-        lamelaDiv.dataset.index = index;
-        lamелаDiv.addEventListener("click", () => applyColorToLamela(index));
-        lamелаDiv.addEventListener("dblclick", () => clearLamelaColor(index));
-        lamelaDiv.addEventListener("contextmenu", (event) => {
-          event.preventDefault();
-          clearLamelaColor(index);
-        });
-        if (lamелаColors[index]) {
-          setLamelaColorStyles(lamelaDiv, lamелаColors[index]);
-        }
-        containerDiv.appendChild(lamelaDiv);
-      }
-      
-      // Show visualization
-      visualizationDiv.style.display = "block";
-    }
-    */
 
     // Override with color-aware lameli visualization (fixes Unicode identifier issues above)
     function visualizeLameli(count, width) {
