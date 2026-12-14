@@ -3146,7 +3146,7 @@ ${itemsList}
       const fabricKeyDn = normFabricKey(dnFabricCoeff, fabric);
       if (!fabricKeyDn) { res.style.display = "block"; res.style.background = "#fadbd8"; res.style.color = "#c0392b"; res.innerHTML = "Невалиден плат."; return; }
       let k = dnFabricCoeff[fabricKeyDn];
-      if (color === 'brown') k *= 1.05;
+      // Мини: един коефициент за плата, без надценка за цвят на компонентите (бял/кафяв).
       let final = base * k;
       const dnCordsEl = document.querySelector('input[name="dn-cords"]:checked');
       if (dnCordsEl && dnCordsEl.value === "yes") final += 3;
