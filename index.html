@@ -121,9 +121,12 @@
   .kornizi-add-btn{min-width:36px;height:36px;padding:0;border:none;border-radius:8px;background:linear-gradient(135deg,#D4AF37,#F4D03F);color:#1A1A1A;font-weight:700;font-size:1.2rem;cursor:pointer;transition:transform .2s;display:inline-flex;align-items:center;justify-content:center}
   .kornizi-add-btn:hover{transform:scale(1.1)}
   #kornizi-table th:nth-child(3),
-  #kornizi-table td:nth-child(3){min-width:64px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #kornizi-table td:nth-child(3),
   #kornizi-table th:nth-child(4),
-  #kornizi-table td:nth-child(4){min-width:64px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #kornizi-table td:nth-child(4),
+  #kornizi-table th:nth-child(5),
+  #kornizi-table td:nth-child(5){min-width:72px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #kornizi-table td.kornizi-per-meter{color:#C62828 !important;font-weight:700}
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
   .calc-checkboxes label:hover{background:#F0F3F5}
@@ -3039,6 +3042,60 @@ ${itemsList}
       { name: "Моторизиран механизъм за роло / ден и нощ щора Ф47мм", measure: "брой", euro: 105.00 },
       { name: "Моторизиран механизъм за роло / ден и нощ щора Ф65мм", measure: "брой", euro: 147.00 }
     ];
+    const korniziPrice2026 = {
+      "Корниз алуминиев двуканален 200см": 12.00,
+      "Корниз алуминиев двуканален 250см": 15.00,
+      "Корниз алуминиев двуканален 300см": 18.00,
+      "Корниз алуминиев двуканален 350см": 21.00,
+      "Корниз алуминиев двуканален 400см": 24.00,
+      "Корниз алуминиев двуканален 600см": 36.00,
+      "Корниз алуминиев триканален 200см": 16.00,
+      "Корниз алуминиев триканален 250см": 20.00,
+      "Корниз алуминиев триканален 300см": 24.00,
+      "Корниз алуминиев триканален 350см": 28.00,
+      "Корниз алуминиев триканален 400см": 32.00,
+      "Корниз алуминиев триканален 600см": 48.00,
+      "Корниз алуминиев двуканален с чело 200см": 16.00,
+      "Корниз алуминиев двуканален с чело 250см": 20.00,
+      "Корниз алуминиев двуканален с чело 300см": 24.00,
+      "Корниз алуминиев двуканален с чело 350см": 28.00,
+      "Корниз алуминиев двуканален с чело 400см": 32.00,
+      "Корниз алуминиев двуканален с чело 600см": 48.00,
+      "Корниз PVC двуканален 200см": 16.00,
+      "Корниз PVC двуканален 250см": 20.00,
+      "Корниз PVC двуканален 300см": 24.00,
+      "Корниз PVC двуканален 350см": 28.00,
+      "Корниз PVC двуканален 400см": 32.00,
+      "Корниз PVC двуканален 600см": 48.00,
+      "Корниз PVC триканален 200см": 20.00,
+      "Корниз PVC триканален 250см": 25.00,
+      "Корниз PVC триканален 300см": 30.00,
+      "Корниз PVC триканален 350см": 35.00,
+      "Корниз PVC триканален 400см": 40.00,
+      "Корниз PVC триканален 600см": 60.00,
+      "Корниз PVC двуканален с чело 200см": 20.00,
+      "Корниз PVC двуканален с чело 250см": 25.00,
+      "Корниз PVC двуканален с чело 300см": 30.00,
+      "Корниз PVC двуканален с чело 350см": 35.00,
+      "Корниз PVC двуканален с чело 400см": 40.00,
+      "Корниз PVC двуканален с чело 600см": 60.00,
+      "Аксесоар за корниз 2бр PVC стопер за алуминиев корниз": 1.00,
+      "Аксесоар за корниз PVC 90° ъгъл за двуканален корниз": 10.00,
+      "Аксесоар за корниз PVC 90° ъгъл за триканален корниз": 12.00,
+      "Аксесоар за корниз к-т крайни тапи за PVC двуканален корниз": 8.00,
+      "Аксесоар за корниз к-т крайни тапи за PVC триканален корниз": 10.00,
+      "Аксесоар за корниз к-т крайни тапи за PVC двуканален корниз с чело": 8.00,
+      "Аксесоар за корниз свръзка за PVC двуканален корниз": 4.00,
+      "Аксесоар за корниз свръзка за PVC триканален корниз": 5.00,
+      "Моторизиран корниз алуминиев едноканален с висящ мотор 0 - 350см": 320.00,
+      "Моторизиран корниз алуминиев едноканален с висящ мотор 351 - 600см": 350.00,
+      "Аксесоар за моторизиран корниз дистанционно за управление": 30.00,
+      "Моторизиран механизъм за перде щора с еднопосочно и разделно събиране 0-350см": 420.00,
+      "Моторизиран механизъм за перде щора само с разделно събиране 351-700см": 460.00,
+      "Аксесоар за моторизиран механизъм дистанционно за управление": 30.00,
+      "Моторизиран механизъм за роло / ден и нощ щора Ф47мм": 100.00,
+      "Моторизиран механизъм за роло / ден и нощ щора Ф65мм": 140.00
+    };
     function roundUpTo10(num) {
       return num < 50 ? 50 : Math.ceil(num / 10) * 10;
     }
@@ -5825,11 +5882,13 @@ ${itemsList}
     function generateKorniziTable() {
       const table = document.getElementById("kornizi-table");
       if (!table) return;
-      let html = "<tr><th>Наименование</th><th>Мярка</th><th>€/м</th><th>Цена (€)</th><th>Бележки</th><th></th></tr>";
+      let html = "<tr><th>Наименование</th><th>Мярка</th><th>€/м</th><th>Цена 2026 (€)</th><th>Цена (€)</th><th>Бележки</th><th></th></tr>";
       korniziPriceList.forEach(function(row, i) {
         const euroStr = typeof row.euro === "number" ? row.euro.toFixed(2) : row.euro;
         const perMeter = korniziEuroPerMeter(row);
-        html += `<tr><td>${row.name}</td><td>${row.measure}</td><td>${perMeter}</td><td>${euroStr}</td><td><input type="text" id="kornizi-notes-${i}" class="kornizi-notes-input" placeholder="Номер на плат / бележки"></td><td><button type="button" class="kornizi-add-btn" onclick="addKorniziRowToCart(${i})" title="Добави в кошницата">+</button></td></tr>`;
+        const oldPrice = korniziPrice2026[row.name];
+        const oldStr = typeof oldPrice === "number" ? oldPrice.toFixed(2) : "—";
+        html += `<tr><td>${row.name}</td><td>${row.measure}</td><td class="kornizi-per-meter">${perMeter}</td><td>${oldStr}</td><td>${euroStr}</td><td><input type="text" id="kornizi-notes-${i}" class="kornizi-notes-input" placeholder="Номер на плат / бележки"></td><td><button type="button" class="kornizi-add-btn" onclick="addKorniziRowToCart(${i})" title="Добави в кошницата">+</button></td></tr>`;
       });
       table.innerHTML = html;
     }
