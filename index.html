@@ -121,10 +121,9 @@
   .kornizi-add-btn{min-width:36px;height:36px;padding:0;border:none;border-radius:8px;background:linear-gradient(135deg,#D4AF37,#F4D03F);color:#1A1A1A;font-weight:700;font-size:1.2rem;cursor:pointer;transition:transform .2s;display:inline-flex;align-items:center;justify-content:center}
   .kornizi-add-btn:hover{transform:scale(1.1)}
   #kornizi-table th:nth-child(2),
-  #kornizi-table td:nth-child(2){min-width:78px !important;white-space:nowrap;font-weight:400;color:inherit;font-variant-numeric:tabular-nums}
-  #kornizi-table th:nth-child(2){color:#fff !important}
+  #kornizi-table td:nth-child(2),
   #kornizi-table th:nth-child(3),
-  #kornizi-table td:nth-child(3){min-width:40px !important;font-weight:700;color:#D4AF37;white-space:nowrap}
+  #kornizi-table td:nth-child(3),
   #kornizi-table th:nth-child(4),
   #kornizi-table td:nth-child(4),
   #kornizi-table th:nth-child(5),
@@ -132,13 +131,13 @@
   #kornizi-table th:nth-child(6),
   #kornizi-table td:nth-child(6),
   #kornizi-table th:nth-child(7),
-  #kornizi-table td:nth-child(7),
-  #kornizi-table th:nth-child(8),
-  #kornizi-table td:nth-child(8){min-width:72px !important;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #kornizi-table td:nth-child(7){min-width:78px !important;white-space:nowrap;font-weight:400;color:inherit;font-variant-numeric:tabular-nums}
+  #kornizi-table th:nth-child(2),
+  #kornizi-table th:nth-child(3){color:#fff !important;font-weight:700}
   #kornizi-table td.kornizi-per-meter{color:#C62828 !important;font-weight:700}
   #kornizi-table td.kornizi-up{font-weight:700}
-  #kornizi-table td.kornizi-up-over{color:#C62828 !important}
-  #kornizi-table td.kornizi-up-ok{color:#1B7A3A !important}
+  #kornizi-table td.kornizi-up-under{color:#C62828 !important}
+  #kornizi-table td.kornizi-up-over{color:#1B7A3A !important}
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
   .calc-checkboxes label:hover{background:#F0F3F5}
@@ -5912,13 +5911,14 @@ ${itemsList}
       const price = typeof row.euro === "number" ? row.euro : parseFloat(String(row.euro).replace(",", "."));
       if (typeof oldPrice !== "number" || !oldPrice || !isFinite(price)) return { text: "—", cls: "" };
       const pct = ((price - oldPrice) / oldPrice) * 100;
-      const cls = pct > 5.0001 ? "kornizi-up kornizi-up-over" : "kornizi-up kornizi-up-ok";
-      return { text: pct.toFixed(2) + "%", cls: cls };
+      if (pct > 5.0001) return { text: "↑ " + pct.toFixed(2) + "%", cls: "kornizi-up kornizi-up-over", title: "Над ставката 5%" };
+      if (pct < 4.9999) return { text: "↓ " + pct.toFixed(2) + "%", cls: "kornizi-up kornizi-up-under", title: "Под ставката 5%" };
+      return { text: pct.toFixed(2) + "%", cls: "kornizi-up", title: "Равно на ставката 5%" };
     }
     function generateKorniziTable() {
       const table = document.getElementById("kornizi-table");
       if (!table) return;
-      let html = "<tr><th>Наименование</th><th>Цена 2026 (€)</th><th>Мярка</th><th>€/м 2026</th><th>€/м +5%</th><th>€/м</th><th>Покачване</th><th>Цена (€)</th><th>Бележки</th><th></th></tr>";
+      let html = "<tr><th>Наименование</th><th>евро за метър 2026</th><th>Цена 2026</th><th>ставка</th><th>евро за метър</th><th>Цена евро</th><th>Покачване</th><th></th></tr>";
       korniziPriceList.forEach(function(row, i) {
         const euroStr = typeof row.euro === "number" ? row.euro.toFixed(2) : row.euro;
         const perMeter = korniziEuroPerMeter(row);
@@ -5927,7 +5927,7 @@ ${itemsList}
         const rate2026 = korniziRate2026(row);
         const ratePlus5 = korniziRatePlus5(row);
         const increase = korniziIncrease(row);
-        html += `<tr><td>${row.name}</td><td>${oldStr}</td><td>${row.measure}</td><td>${rate2026}</td><td>${ratePlus5}</td><td class="kornizi-per-meter">${perMeter}</td><td class="${increase.cls}">${increase.text}</td><td>${euroStr}</td><td><input type="text" id="kornizi-notes-${i}" class="kornizi-notes-input" placeholder="Номер на плат / бележки"></td><td><button type="button" class="kornizi-add-btn" onclick="addKorniziRowToCart(${i})" title="Добави в кошницата">+</button></td></tr>`;
+        html += `<tr><td>${row.name}</td><td>${rate2026}</td><td>${oldStr}</td><td>${ratePlus5}</td><td class="kornizi-per-meter">${perMeter}</td><td>${euroStr}</td><td class="${increase.cls}" title="${increase.title || ""}">${increase.text}</td><td><button type="button" class="kornizi-add-btn" onclick="addKorniziRowToCart(${i})" title="Добави в кошницата">+</button></td></tr>`;
       });
       table.innerHTML = html;
     }
