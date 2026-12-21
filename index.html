@@ -103,6 +103,10 @@
   th:nth-child(2), td:nth-child(2) { min-width: 60px !important; }
   th:nth-child(3), td:nth-child(3) { min-width: auto !important; white-space: normal; }
   .notes{background:#F8F9FA;border-left:5px solid #D4AF37;padding:18px;font-size:clamp(.85rem,2.5vw,.95rem);border-radius:0 10px 10px 0;margin:25px auto;line-height:1.8;text-align:center;max-width:900px}
+  .notes.notes-kornizi{margin:0 auto 18px;text-align:left;font-size:1rem;color:#1A1A1A;max-width:900px;padding-right:72px}
+  .notes.notes-kornizi strong{display:block;margin-bottom:8px;text-align:center}
+  .notes.notes-kornizi p{margin:0 0 10px}
+  .notes.notes-kornizi p:last-child{margin-bottom:0}
   .examples-title{margin:30px 0 15px;font-size:1.2rem;color:#1A1A1A;text-align:center;font-weight:600}
   .examples-gallery{display:flex;overflow-x:auto;gap:20px;padding:20px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   .example-item{flex:0 0 auto;scroll-snap-align:center}
@@ -336,6 +340,7 @@
     .main-title{font-size:1.8rem}
     .dds{font-size:1rem}
     .notes{font-size:.9rem;padding:16px}
+    .notes.notes-kornizi{font-size:1rem;padding:16px}
     .examples-title{font-size:1.1rem}
     h3{font-size:1.2rem}
     .examples-gallery{gap:15px}
@@ -1711,6 +1716,11 @@
       <div class="accordion-content">
         <button class="download-button" onclick="downloadProductAsImage('kornizi-content', 'Корнизи и механизми')">Download</button>
         <div id="kornizi-content">
+          <div class="notes notes-kornizi">
+            <strong>Бележки</strong>
+            <p>Цените в колоната „Цена евро 2027“ са цели числа, без центове. Затова реалното увеличение спрямо 2026 г. не е точно 5% при всеки размер: някои позиции са малко над ставката (2026 + 5%), а други малко под нея.</p>
+            <p>Цената е прогресивна. Колкото по-дълъг е корнизът, толкова по-ниска е цената за метър за 2027 г. При по-малък размер цената за метър е по-висока за клиента, а при по-голям размер е по-ниска. При различни дължини увеличението се изравнява около заложените 5%.</p>
+          </div>
           <h3>Корнизи и моторизирани механизми – дистрибуторска цена 2027 г.</h3>
           <div class="table-container"><table id="kornizi-table"></table></div>
           <div class="notes">* ДИСТРИБУТОРСКА ЦЕНОВА ЛИСТА С ВКЛЮЧЕНО ДДС | Цени в €</div>
