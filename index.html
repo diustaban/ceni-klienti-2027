@@ -144,6 +144,31 @@
   #kornizi-table td:nth-child(4){background:rgba(212,175,55,.08)}
   #kornizi-table th:nth-child(4){background:#1A1A1A;white-space:normal;min-width:108px !important;line-height:1.25}
   #kornizi-table th:nth-child(7){white-space:normal;min-width:120px !important;line-height:1.25}
+  #kornizi-content .table-container{overflow-x:hidden}
+  #kornizi-table{width:100%;min-width:0 !important;table-layout:fixed}
+  #kornizi-table th,
+  #kornizi-table td{min-width:0 !important;white-space:normal !important;padding:6px 4px !important;overflow-wrap:anywhere}
+  #kornizi-table th:nth-child(1),
+  #kornizi-table td:nth-child(1){width:26%;text-align:left}
+  #kornizi-table th:nth-child(2),
+  #kornizi-table td:nth-child(2),
+  #kornizi-table th:nth-child(3),
+  #kornizi-table td:nth-child(3),
+  #kornizi-table th:nth-child(4),
+  #kornizi-table td:nth-child(4),
+  #kornizi-table th:nth-child(5),
+  #kornizi-table td:nth-child(5),
+  #kornizi-table th:nth-child(6),
+  #kornizi-table td:nth-child(6){width:10%}
+  #kornizi-table th:nth-child(7),
+  #kornizi-table td:nth-child(7){width:16%}
+  #kornizi-table th:nth-child(8),
+  #kornizi-table td:nth-child(8){width:44px}
+  @media(max-width:600px){
+    #kornizi-table{min-width:0 !important}
+    #kornizi-table th,
+    #kornizi-table td{font-size:0.62rem !important;padding:4px 2px !important}
+  }
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
   .calc-checkboxes label:hover{background:#F0F3F5}
