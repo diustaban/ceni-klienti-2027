@@ -147,7 +147,10 @@
   #kornizi-content .table-container{overflow-x:hidden}
   #kornizi-table{width:100%;min-width:0 !important;table-layout:fixed}
   #kornizi-table th,
-  #kornizi-table td{min-width:0 !important;white-space:normal !important;padding:6px 4px !important;overflow-wrap:anywhere}
+  #kornizi-table td{min-width:0 !important;padding:6px 4px !important}
+  #kornizi-table th,
+  #kornizi-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere}
+  #kornizi-table td:nth-child(n+2){white-space:nowrap !important}
   #kornizi-table th:nth-child(1),
   #kornizi-table td:nth-child(1){width:26%;text-align:left}
   #kornizi-table th:nth-child(2),
