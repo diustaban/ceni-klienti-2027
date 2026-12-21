@@ -137,6 +137,11 @@
   #kornizi-table td.kornizi-up{font-weight:700}
   #kornizi-table td.kornizi-up-under{color:#C62828 !important}
   #kornizi-table td.kornizi-up-over{color:#1B7A3A !important}
+  #kornizi-table th:nth-child(3),
+  #kornizi-table td:nth-child(3){border-right:2px solid #D4AF37}
+  #kornizi-table th:nth-child(4),
+  #kornizi-table td:nth-child(4){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37;background:rgba(212,175,55,.08)}
+  #kornizi-table th:nth-child(4){white-space:normal;min-width:108px !important;line-height:1.25}
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
   .calc-checkboxes label:hover{background:#F0F3F5}
@@ -5917,7 +5922,7 @@ ${itemsList}
     function generateKorniziTable() {
       const table = document.getElementById("kornizi-table");
       if (!table) return;
-      let html = "<tr><th>Наименование</th><th>евро за метър 2026</th><th>Цена 2026</th><th>ставка</th><th>евро за метър</th><th>Цена евро</th><th>Покачване</th><th></th></tr>";
+      let html = "<tr><th>Наименование</th><th>евро за метър 2026</th><th>Цена 2026</th><th>ставка (2026 + 5%)</th><th>евро за метър 2027</th><th>Цена евро 2027</th><th>Покачване</th><th></th></tr>";
       korniziPriceList.forEach(function(row, i) {
         const euroStr = typeof row.euro === "number" ? row.euro.toFixed(2) : row.euro;
         const perMeter = korniziEuroPerMeter(row);
