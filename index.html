@@ -92,6 +92,8 @@
 
   tr:nth-child(even) { background: #F8F9FA; }
   tr:hover { background: #F0F3F5; }
+  .price-now{display:block;line-height:1.2}
+  .price-old-2026{display:block;color:#C62828 !important;font-size:max(0.62rem,0.75em) !important;font-weight:600;line-height:1.15;margin-top:1px}
 
   th:nth-child(1), td:nth-child(1) { min-width: 60px !important; }
   th:nth-child(2), td:nth-child(2) { min-width: 40px !important; font-weight: 700; color: #D4AF37; }
@@ -546,6 +548,7 @@
       scrollbar-width: auto;  /* По-дебел скролбар на Firefox Mobile */
     }
     .table-container::-webkit-scrollbar { height: 10px; }  /* По-дебел на iOS/Android */
+    .price-old-2026{font-size:0.58rem !important}
   }
   .info-header {
     background: #FDFDFD;
@@ -6227,8 +6230,12 @@ ${itemsList}
       let html = `<tr><th colspan="${widths.length+1}" style="background:#1A1A1A;color:white;">${title}</th></tr>`;
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach(h => {
-        const row = widths.map(w => priceTable[h][w].toFixed(2) + '€');
-        html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+        const row = widths.map(w => {
+          const price2027 = priceTable[h][w];
+          const price2026 = price2027 / 1.05;
+          return `<td><span class="price-now">${price2027.toFixed(2)}€</span><span class="price-old-2026">(${price2026.toFixed(2)}€)</span></td>`;
+        });
+        html += `<tr><th>${h}</th>${row.join('')}</tr>`;
       });
       table.innerHTML = html;
     }
