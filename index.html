@@ -177,25 +177,45 @@
     #kornizi-table td{font-size:0.62rem !important;padding:4px 2px !important}
   }
   #plise-content .table-container,
-  #double-rolo-content .table-container{overflow-x:hidden}
+  #double-rolo-content .table-container,
+  #roletni-content .table-container,
+  #day-night-content .table-container{overflow-x:hidden}
   #plise-price-table,
-  #double-rolo-price-table{width:100%;min-width:0 !important;table-layout:fixed}
+  #double-rolo-price-table,
+  #roletni-extras-table,
+  #daynight-extras-table{width:100%;min-width:0 !important;table-layout:fixed}
   #plise-price-table th,
   #plise-price-table td,
   #double-rolo-price-table th,
-  #double-rolo-price-table td{min-width:0 !important;padding:6px 4px !important}
+  #double-rolo-price-table td,
+  #roletni-extras-table th,
+  #roletni-extras-table td,
+  #daynight-extras-table th,
+  #daynight-extras-table td{min-width:0 !important;padding:6px 4px !important}
   #plise-price-table th,
   #plise-price-table td:nth-child(1),
   #double-rolo-price-table th,
-  #double-rolo-price-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere;text-align:left}
+  #double-rolo-price-table td:nth-child(1),
+  #roletni-extras-table th,
+  #roletni-extras-table td:nth-child(1),
+  #daynight-extras-table th,
+  #daynight-extras-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere;text-align:left}
   #plise-price-table td:nth-child(n+2),
-  #double-rolo-price-table td:nth-child(n+2){white-space:nowrap !important;font-variant-numeric:tabular-nums}
+  #double-rolo-price-table td:nth-child(n+2),
+  #roletni-extras-table td:nth-child(n+2),
+  #daynight-extras-table td:nth-child(n+2){white-space:nowrap !important;font-variant-numeric:tabular-nums}
   #plise-price-table th,
-  #double-rolo-price-table th{color:#fff !important;font-weight:700;white-space:normal !important;line-height:1.25}
+  #double-rolo-price-table th,
+  #roletni-extras-table th,
+  #daynight-extras-table th{color:#fff !important;font-weight:700;white-space:normal !important;line-height:1.25}
   #plise-price-table th:nth-child(1),
   #plise-price-table td:nth-child(1),
   #double-rolo-price-table th:nth-child(1),
-  #double-rolo-price-table td:nth-child(1){width:28%}
+  #double-rolo-price-table td:nth-child(1),
+  #roletni-extras-table th:nth-child(1),
+  #roletni-extras-table td:nth-child(1),
+  #daynight-extras-table th:nth-child(1),
+  #daynight-extras-table td:nth-child(1){width:28%}
   #plise-price-table th:nth-child(2),
   #plise-price-table td:nth-child(2),
   #plise-price-table th:nth-child(3),
@@ -207,38 +227,80 @@
   #double-rolo-price-table th:nth-child(3),
   #double-rolo-price-table td:nth-child(3),
   #double-rolo-price-table th:nth-child(4),
-  #double-rolo-price-table td:nth-child(4){width:16%}
+  #double-rolo-price-table td:nth-child(4),
+  #roletni-extras-table th:nth-child(2),
+  #roletni-extras-table td:nth-child(2),
+  #roletni-extras-table th:nth-child(3),
+  #roletni-extras-table td:nth-child(3),
+  #roletni-extras-table th:nth-child(4),
+  #roletni-extras-table td:nth-child(4),
+  #daynight-extras-table th:nth-child(2),
+  #daynight-extras-table td:nth-child(2),
+  #daynight-extras-table th:nth-child(3),
+  #daynight-extras-table td:nth-child(3),
+  #daynight-extras-table th:nth-child(4),
+  #daynight-extras-table td:nth-child(4){width:16%}
   #plise-price-table th:nth-child(5),
   #plise-price-table td:nth-child(5),
   #double-rolo-price-table th:nth-child(5),
-  #double-rolo-price-table td:nth-child(5){width:24%}
+  #double-rolo-price-table td:nth-child(5),
+  #roletni-extras-table th:nth-child(5),
+  #roletni-extras-table td:nth-child(5),
+  #daynight-extras-table th:nth-child(5),
+  #daynight-extras-table td:nth-child(5){width:24%}
   #plise-price-table th:nth-child(2),
   #plise-price-table td:nth-child(2),
   #double-rolo-price-table th:nth-child(2),
-  #double-rolo-price-table td:nth-child(2){border-right:2px solid #D4AF37}
+  #double-rolo-price-table td:nth-child(2),
+  #roletni-extras-table th:nth-child(2),
+  #roletni-extras-table td:nth-child(2),
+  #daynight-extras-table th:nth-child(2),
+  #daynight-extras-table td:nth-child(2){border-right:2px solid #D4AF37}
   #plise-price-table th:nth-child(3),
   #plise-price-table td:nth-child(3),
   #double-rolo-price-table th:nth-child(3),
-  #double-rolo-price-table td:nth-child(3){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37}
+  #double-rolo-price-table td:nth-child(3),
+  #roletni-extras-table th:nth-child(3),
+  #roletni-extras-table td:nth-child(3),
+  #daynight-extras-table th:nth-child(3),
+  #daynight-extras-table td:nth-child(3){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37}
   #plise-price-table td:nth-child(3),
-  #double-rolo-price-table td:nth-child(3){background:rgba(212,175,55,.08)}
+  #double-rolo-price-table td:nth-child(3),
+  #roletni-extras-table td:nth-child(3),
+  #daynight-extras-table td:nth-child(3){background:rgba(212,175,55,.08)}
   #plise-price-table th:nth-child(3),
-  #double-rolo-price-table th:nth-child(3){background:#1A1A1A}
+  #double-rolo-price-table th:nth-child(3),
+  #roletni-extras-table th:nth-child(3),
+  #daynight-extras-table th:nth-child(3){background:#1A1A1A}
   #plise-price-table td.plise-price-2027,
-  #double-rolo-price-table td.plise-price-2027{color:#C62828 !important;font-weight:700}
+  #double-rolo-price-table td.plise-price-2027,
+  #roletni-extras-table td.plise-price-2027,
+  #daynight-extras-table td.plise-price-2027{color:#C62828 !important;font-weight:700}
   #plise-price-table td.plise-up,
-  #double-rolo-price-table td.plise-up{font-weight:700}
+  #double-rolo-price-table td.plise-up,
+  #roletni-extras-table td.plise-up,
+  #daynight-extras-table td.plise-up{font-weight:700}
   #plise-price-table td.plise-up-under,
-  #double-rolo-price-table td.plise-up-under{color:#C62828 !important}
+  #double-rolo-price-table td.plise-up-under,
+  #roletni-extras-table td.plise-up-under,
+  #daynight-extras-table td.plise-up-under{color:#C62828 !important}
   #plise-price-table td.plise-up-over,
-  #double-rolo-price-table td.plise-up-over{color:#1B7A3A !important}
+  #double-rolo-price-table td.plise-up-over,
+  #roletni-extras-table td.plise-up-over,
+  #daynight-extras-table td.plise-up-over{color:#1B7A3A !important}
   @media(max-width:600px){
     #plise-price-table,
-    #double-rolo-price-table{min-width:0 !important}
+    #double-rolo-price-table,
+    #roletni-extras-table,
+    #daynight-extras-table{min-width:0 !important}
     #plise-price-table th,
     #plise-price-table td,
     #double-rolo-price-table th,
-    #double-rolo-price-table td{font-size:0.62rem !important;padding:4px 2px !important}
+    #double-rolo-price-table td,
+    #roletni-extras-table th,
+    #roletni-extras-table td,
+    #daynight-extras-table th,
+    #daynight-extras-table td{font-size:0.62rem !important;padding:4px 2px !important}
   }
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
@@ -1373,6 +1435,9 @@
           Джъмбо механизъм (38mm): +4.80 €/л.м. | (47mm): +7.20 €/л.м.<br>
           Метална верижка: +3.60 €/бр
         </div>
+        <div class="table-container">
+          <table id="roletni-extras-table"></table>
+        </div>
         <div class="examples-title">Примери за монтаж</div>
         <div class="examples-gallery">
           <div class="example-item"><img src="https://i.imgur.com/GyRrjEo.jpg" alt="Роло щора – монтаж 1"></div>
@@ -1467,6 +1532,9 @@
           Затворена кутия: +4.80 €/л.м. | Кутия с плат: +14.20 €/л.м.<br>
           Джъмбо механизъм (38mm): +4.80 €/л.м. | (47mm): +7.20 €/л.м.<br>
           Метална верижка: +3.60 €/бр
+        </div>
+        <div class="table-container">
+          <table id="daynight-extras-table"></table>
         </div>
         <div class="examples-title">Примери за монтаж</div>
         <div class="examples-gallery">
@@ -2605,6 +2673,13 @@ ${itemsList}
       jumbo47: { value: 7.20, type: "per_meter", label: "Джъмбо механизъм 47mm (+7.20 €/л.м.)" },
       chain_metal: { value: 3.60, type: "per_piece", label: "Метална верижка (+3.60 €/бр)" }
     };
+    const roletniExtrasPrice2026 = {
+      box_closed: 4.56,
+      box_fabric: 13.44,
+      jumbo38: 4.56,
+      jumbo47: 6.78,
+      chain_metal: 3.42
+    };
         const dayNightSeries = {
       eco_series: { price: 19.95, label: "ECO Series" },
       charm_ge_series: { price: 22.05, label: "CHARM GE Series" },
@@ -3025,7 +3100,22 @@ ${itemsList}
         const s = doubleRoloSeries[key];
         html += pliseCompareRow(s.label, doubleRoloPrice2026[key], s.price);
       });
+      html += extrasCompareRows();
       table.innerHTML = html;
+    }
+    function extrasCompareRows() {
+      return [
+        ["Затворена кутия", "box_closed"],
+        ["Кутия с плат", "box_fabric"],
+        ["Джъмбо механизъм 38mm", "jumbo38"],
+        ["Джъмбо механизъм 47mm", "jumbo47"],
+        ["Метална верижка", "chain_metal"]
+      ].map(([label, key]) => pliseCompareRow(label, roletniExtrasPrice2026[key], roletniExtras[key].value)).join("");
+    }
+    function updateExtrasCompareTable(tableId) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      table.innerHTML = "<tr><th>Екстра</th><th>Цена 2026</th><th>ставка (2026 + 5%)</th><th>Цена евро 2027</th><th>процентно отношение спрямо ставката за 2027 година</th></tr>" + extrasCompareRows();
     }
     function pliseIncrease(price2026, price2027) {
       if (typeof price2026 !== "number" || !price2026 || !isFinite(price2027)) return { text: "—", cls: "" };
@@ -5616,6 +5706,8 @@ ${itemsList}
       updatePerdePriceTable();
       updateRoletniPriceTable();
       updateDayNightPriceTable();
+      updateExtrasCompareTable("roletni-extras-table");
+      updateExtrasCompareTable("daynight-extras-table");
       updateDoubleRoloPriceTable();
       updatePlisePriceTable();
     }
