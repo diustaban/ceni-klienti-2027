@@ -3383,10 +3383,13 @@ ${itemsList}
         function mosquitoTable2026(table) {
           return table.map(row => row.map(price => Math.round((mosquitoNumber(price) / 1.05) * 100) / 100));
         }
-        function ceilMosquitoTable(table) {
+        function roundMosquitoTable(table) {
           table.forEach(row => {
             for (let i = 0; i < row.length; i++) {
-              row[i] = String(Math.ceil(mosquitoNumber(row[i]) - 1e-9));
+              const price = mosquitoNumber(row[i]);
+              const whole = Math.floor(price + 1e-9);
+              const fraction = price - whole;
+              row[i] = String(fraction >= 0.5 - 1e-9 ? whole + 1 : whole);
             }
           });
         }
@@ -3396,12 +3399,12 @@ ${itemsList}
         const doubleColor2026 = mosquitoTable2026(doubleColor);
         const singleFlander2026 = mosquitoTable2026(singleFlander);
         const doubleFlander2026 = mosquitoTable2026(doubleFlander);
-        ceilMosquitoTable(singleWhite);
-        ceilMosquitoTable(doubleWhite);
-        ceilMosquitoTable(singleColor);
-        ceilMosquitoTable(doubleColor);
-        ceilMosquitoTable(singleFlander);
-        ceilMosquitoTable(doubleFlander);
+        roundMosquitoTable(singleWhite);
+        roundMosquitoTable(doubleWhite);
+        roundMosquitoTable(singleColor);
+        roundMosquitoTable(doubleColor);
+        roundMosquitoTable(singleFlander);
+        roundMosquitoTable(doubleFlander);
         const korniziPriceList = [
       { name: "Корниз алуминиев двуканален 200см", measure: "брой", euro: 13.00 },
       { name: "Корниз алуминиев двуканален 250см", measure: "брой", euro: 16.00 },
