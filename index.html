@@ -176,38 +176,69 @@
     #kornizi-table th,
     #kornizi-table td{font-size:0.62rem !important;padding:4px 2px !important}
   }
-  #plise-content .table-container{overflow-x:hidden}
-  #plise-price-table{width:100%;min-width:0 !important;table-layout:fixed}
+  #plise-content .table-container,
+  #double-rolo-content .table-container{overflow-x:hidden}
+  #plise-price-table,
+  #double-rolo-price-table{width:100%;min-width:0 !important;table-layout:fixed}
   #plise-price-table th,
-  #plise-price-table td{min-width:0 !important;padding:6px 4px !important}
+  #plise-price-table td,
+  #double-rolo-price-table th,
+  #double-rolo-price-table td{min-width:0 !important;padding:6px 4px !important}
   #plise-price-table th,
-  #plise-price-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere;text-align:left}
-  #plise-price-table td:nth-child(n+2){white-space:nowrap !important;font-variant-numeric:tabular-nums}
-  #plise-price-table th{color:#fff !important;font-weight:700;white-space:normal !important;line-height:1.25}
+  #plise-price-table td:nth-child(1),
+  #double-rolo-price-table th,
+  #double-rolo-price-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere;text-align:left}
+  #plise-price-table td:nth-child(n+2),
+  #double-rolo-price-table td:nth-child(n+2){white-space:nowrap !important;font-variant-numeric:tabular-nums}
+  #plise-price-table th,
+  #double-rolo-price-table th{color:#fff !important;font-weight:700;white-space:normal !important;line-height:1.25}
   #plise-price-table th:nth-child(1),
-  #plise-price-table td:nth-child(1){width:28%}
+  #plise-price-table td:nth-child(1),
+  #double-rolo-price-table th:nth-child(1),
+  #double-rolo-price-table td:nth-child(1){width:28%}
   #plise-price-table th:nth-child(2),
   #plise-price-table td:nth-child(2),
   #plise-price-table th:nth-child(3),
   #plise-price-table td:nth-child(3),
   #plise-price-table th:nth-child(4),
-  #plise-price-table td:nth-child(4){width:16%}
+  #plise-price-table td:nth-child(4),
+  #double-rolo-price-table th:nth-child(2),
+  #double-rolo-price-table td:nth-child(2),
+  #double-rolo-price-table th:nth-child(3),
+  #double-rolo-price-table td:nth-child(3),
+  #double-rolo-price-table th:nth-child(4),
+  #double-rolo-price-table td:nth-child(4){width:16%}
   #plise-price-table th:nth-child(5),
-  #plise-price-table td:nth-child(5){width:24%}
+  #plise-price-table td:nth-child(5),
+  #double-rolo-price-table th:nth-child(5),
+  #double-rolo-price-table td:nth-child(5){width:24%}
   #plise-price-table th:nth-child(2),
-  #plise-price-table td:nth-child(2){border-right:2px solid #D4AF37}
+  #plise-price-table td:nth-child(2),
+  #double-rolo-price-table th:nth-child(2),
+  #double-rolo-price-table td:nth-child(2){border-right:2px solid #D4AF37}
   #plise-price-table th:nth-child(3),
-  #plise-price-table td:nth-child(3){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37}
-  #plise-price-table td:nth-child(3){background:rgba(212,175,55,.08)}
-  #plise-price-table th:nth-child(3){background:#1A1A1A}
-  #plise-price-table td.plise-price-2027{color:#C62828 !important;font-weight:700}
-  #plise-price-table td.plise-up{font-weight:700}
-  #plise-price-table td.plise-up-under{color:#C62828 !important}
-  #plise-price-table td.plise-up-over{color:#1B7A3A !important}
+  #plise-price-table td:nth-child(3),
+  #double-rolo-price-table th:nth-child(3),
+  #double-rolo-price-table td:nth-child(3){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37}
+  #plise-price-table td:nth-child(3),
+  #double-rolo-price-table td:nth-child(3){background:rgba(212,175,55,.08)}
+  #plise-price-table th:nth-child(3),
+  #double-rolo-price-table th:nth-child(3){background:#1A1A1A}
+  #plise-price-table td.plise-price-2027,
+  #double-rolo-price-table td.plise-price-2027{color:#C62828 !important;font-weight:700}
+  #plise-price-table td.plise-up,
+  #double-rolo-price-table td.plise-up{font-weight:700}
+  #plise-price-table td.plise-up-under,
+  #double-rolo-price-table td.plise-up-under{color:#C62828 !important}
+  #plise-price-table td.plise-up-over,
+  #double-rolo-price-table td.plise-up-over{color:#1B7A3A !important}
   @media(max-width:600px){
-    #plise-price-table{min-width:0 !important}
+    #plise-price-table,
+    #double-rolo-price-table{min-width:0 !important}
     #plise-price-table th,
-    #plise-price-table td{font-size:0.62rem !important;padding:4px 2px !important}
+    #plise-price-table td,
+    #double-rolo-price-table th,
+    #double-rolo-price-table td{font-size:0.62rem !important;padding:4px 2px !important}
   }
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
@@ -2614,15 +2645,26 @@ ${itemsList}
     const dayNightExtras = roletniExtras;
     const doubleRoloExtras = roletniExtras;
         const doubleRoloSeries = {
-      yo: { price: 17.85, label: "YO SER." },
-      rte: { price: 16.80, label: "RTE SER." },
-      yt: { price: 19.95, label: "YT SER." },
-      beauty: { price: 23.10, label: "BEAUTY SER." },
-      elite: { price: 23.10, label: "ELITE SER." },
-      kl: { price: 23.10, label: "KL SER." },
-      st: { price: 23.10, label: "ST SER." },
-      linda: { price: 25.20, label: "LİNDA SER." },
-      tul_stor: { price: 23.10, label: "TÜL STOR SER." }
+      yo: { price: 18.00, label: "YO SER." },
+      rte: { price: 17.00, label: "RTE SER." },
+      yt: { price: 20.00, label: "YT SER." },
+      beauty: { price: 23.50, label: "BEAUTY SER." },
+      elite: { price: 23.50, label: "ELITE SER." },
+      kl: { price: 23.50, label: "KL SER." },
+      st: { price: 23.50, label: "ST SER." },
+      linda: { price: 25.50, label: "LİNDA SER." },
+      tul_stor: { price: 23.50, label: "TÜL STOR SER." }
+    };
+    const doubleRoloPrice2026 = {
+      yo: 17.00,
+      rte: 16.00,
+      yt: 19.00,
+      beauty: 22.00,
+      elite: 22.00,
+      kl: 22.00,
+      st: 22.00,
+      linda: 24.00,
+      tul_stor: 22.00
     };
     function normDoubleRoloSeriesKey(val) {
       if (!val) return val;
@@ -2978,10 +3020,10 @@ ${itemsList}
     function updateDoubleRoloPriceTable() {
       const table = document.getElementById("double-rolo-price-table");
       if (!table) return;
-      let html = "<tr><th>Серия</th><th>Цена (€)</th><th>Ед.</th><th>Срок</th></tr>";
+      let html = "<tr><th>Серия</th><th>Цена 2026</th><th>ставка (2026 + 5%)</th><th>Цена евро 2027</th><th>процентно отношение спрямо ставката за 2027 година</th></tr>";
       Object.keys(doubleRoloSeries).forEach(key => {
         const s = doubleRoloSeries[key];
-        html += `<tr><td>${s.label}</td><td>${s.price.toFixed(2)}</td><td>m²</td><td>7-10 р.дни</td></tr>`;
+        html += pliseCompareRow(s.label, doubleRoloPrice2026[key], s.price);
       });
       table.innerHTML = html;
     }
