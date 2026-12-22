@@ -6315,6 +6315,11 @@ ${itemsList}
       if (notes) details["Бележки"] = notes;
       addToCart(row.name, price, details);
     }
+    function mosquitoPriceCell(price) {
+      const price2027 = parseFloat(String(price).replace(',', '.'));
+      const price2026 = price2027 / 1.05;
+      return `<td><span class="price-now">${price2027.toFixed(2)}€</span><span class="price-old-2026">(${price2026.toFixed(2)}€)</span></td>`;
+    }
     function generateSingleWhiteTable() {
       const table = document.getElementById("single-white-table");
       const heights = ["0-70","71-80","81-90","91-100","101-110","111-120","121-130","131-140","141-150","151-160","161-170","171-180","181-190","191-200","201-210","211-220","221-230","231-240","241-250"];
@@ -6323,8 +6328,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < singleWhite.length) {
-          const row = singleWhite[hi].map(p => p.replace(',', '.') + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${singleWhite[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
@@ -6337,8 +6341,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < doubleWhite.length) {
-          const row = doubleWhite[hi].map(p => p.replace(',', '.') + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${doubleWhite[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
@@ -6351,8 +6354,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < singleColor.length) {
-          const row = singleColor[hi].map(p => p + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${singleColor[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
@@ -6365,8 +6367,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < doubleColor.length) {
-          const row = doubleColor[hi].map(p => p + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${doubleColor[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
@@ -6379,8 +6380,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < singleFlander.length) {
-          const row = singleFlander[hi].map(p => p + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${singleFlander[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
@@ -6393,8 +6393,7 @@ ${itemsList}
       html += `<tr><th>Височина \\ Ширина</th>${widths.map(w=>`<th>${w}</th>`).join('')}</tr>`;
       heights.forEach((h, hi) => {
         if (hi < doubleFlander.length) {
-          const row = doubleFlander[hi].map(p => p + '€');
-          html += `<tr><th>${h}</th>${row.map(c => `<td>${c}</td>`).join('')}</tr>`;
+          html += `<tr><th>${h}</th>${doubleFlander[hi].map(mosquitoPriceCell).join('')}</tr>`;
         }
       });
       table.innerHTML = html;
