@@ -176,6 +176,39 @@
     #kornizi-table th,
     #kornizi-table td{font-size:0.62rem !important;padding:4px 2px !important}
   }
+  #plise-content .table-container{overflow-x:hidden}
+  #plise-price-table{width:100%;min-width:0 !important;table-layout:fixed}
+  #plise-price-table th,
+  #plise-price-table td{min-width:0 !important;padding:6px 4px !important}
+  #plise-price-table th,
+  #plise-price-table td:nth-child(1){white-space:normal !important;overflow-wrap:anywhere;text-align:left}
+  #plise-price-table td:nth-child(n+2){white-space:nowrap !important;font-variant-numeric:tabular-nums}
+  #plise-price-table th{color:#fff !important;font-weight:700;white-space:normal !important;line-height:1.25}
+  #plise-price-table th:nth-child(1),
+  #plise-price-table td:nth-child(1){width:28%}
+  #plise-price-table th:nth-child(2),
+  #plise-price-table td:nth-child(2),
+  #plise-price-table th:nth-child(3),
+  #plise-price-table td:nth-child(3),
+  #plise-price-table th:nth-child(4),
+  #plise-price-table td:nth-child(4){width:16%}
+  #plise-price-table th:nth-child(5),
+  #plise-price-table td:nth-child(5){width:24%}
+  #plise-price-table th:nth-child(2),
+  #plise-price-table td:nth-child(2){border-right:2px solid #D4AF37}
+  #plise-price-table th:nth-child(3),
+  #plise-price-table td:nth-child(3){border-left:2px solid #D4AF37;border-right:2px solid #D4AF37}
+  #plise-price-table td:nth-child(3){background:rgba(212,175,55,.08)}
+  #plise-price-table th:nth-child(3){background:#1A1A1A}
+  #plise-price-table td.plise-price-2027{color:#C62828 !important;font-weight:700}
+  #plise-price-table td.plise-up{font-weight:700}
+  #plise-price-table td.plise-up-under{color:#C62828 !important}
+  #plise-price-table td.plise-up-over{color:#1B7A3A !important}
+  @media(max-width:600px){
+    #plise-price-table{min-width:0 !important}
+    #plise-price-table th,
+    #plise-price-table td{font-size:0.62rem !important;padding:4px 2px !important}
+  }
   .calc-checkboxes{display:flex;flex-direction:column;gap:10px;text-align:center;font-size:.95rem;color:#333;margin-top:15px;align-items:center;justify-content:center}
   .calc-checkboxes label{display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.5;cursor:pointer;padding:8px 12px;border-radius:8px;transition:background .2s;width:100%;max-width:400px}
   .calc-checkboxes label:hover{background:#F0F3F5}
@@ -1552,8 +1585,8 @@
               <option value="bronze">Бронз</option>
             </select>
             <div class="calc-checkboxes">
-              <label><input type="radio" name="plise-profile" class="plise-extra" value="clip_profile">Цял профил + клипсове (+3.15 €/m²)</label>
-              <label><input type="radio" name="plise-profile" class="plise-extra" value="tape_profile">Цял профил + двойнозалепващо (+3.15 €/m²)</label>
+              <label><input type="radio" name="plise-profile" class="plise-extra" value="clip_profile">Цял профил + клипсове (+3.00 €/m²)</label>
+              <label><input type="radio" name="plise-profile" class="plise-extra" value="tape_profile">Цял профил + двойнозалепващо (+3.00 €/m²)</label>
             </div>
             <button onclick="calculatePlise()">Изчисли</button>
           </div>
@@ -1569,8 +1602,8 @@
         <div class="notes">
           Цвят на профили: бял, крем, черен, антрацит, кафяв, сив, бронз<br>
           Минимум за изчисление: 1m²<br>
-          Оскъпяване за цял профил и закопчаване с клипсове: +3.15 €/m²<br>
-          Оскъпяване за цял профил и вариант с двойно залепващо захващане: +3.15 €/m²
+          Оскъпяване за цял профил и закопчаване с клипсове: +3.00 €/m²<br>
+          Оскъпяване за цял профил и вариант с двойно залепващо захващане: +3.00 €/m²
         </div>
         <div class="examples-title">Примери за монтаж</div>
         <div class="examples-gallery">
@@ -2609,26 +2642,46 @@ ${itemsList}
       return map[k] || k;
     }
         const pliseSeries = {
-      DIAMOND: { price: 27.30, label: "DIAMOND" },
-      BLACKOUT: { price: 48.30, label: "BLACKOUT" },
-      TULLE: { price: 26.25, label: "TULLE" },
-      LUND: { price: 34.65, label: "LUND" },
-      NORA: { price: 34.65, label: "NORA" },
-      HANKO: { price: 34.65, label: "HANKO" },
-      ETNA: { price: 37.80, label: "ETNA" },
+      DIAMOND: { price: 27.50, label: "DIAMOND" },
+      BLACKOUT: { price: 48.50, label: "BLACKOUT" },
+      TULLE: { price: 26.50, label: "TULLE" },
+      LUND: { price: 35.00, label: "LUND" },
+      NORA: { price: 35.00, label: "NORA" },
+      HANKO: { price: 35.00, label: "HANKO" },
+      ETNA: { price: 38.00, label: "ETNA" },
       RIO: { price: 42.00, label: "RIO" },
-      RANDERS: { price: 50.40, label: "RANDERS" },
-      HONEYCOM: { price: 58.80, label: "HONEYCOMB" },
+      RANDERS: { price: 50.50, label: "RANDERS" },
+      HONEYCOM: { price: 59.00, label: "HONEYCOMB" },
       LIZBON: { price: 42.00, label: "LIZBON" },
-      TORONTO: { price: 35.70, label: "TORONTO" },
-      DUBLIN: { price: 38.85, label: "DUBLIN" },
-      MILANO: { price: 38.85, label: "MILANO" },
-      ROMA: { price: 38.85, label: "ROMA" },
-      PLUSHONE: { price: 58.80, label: "PLUS HONEYCOMB" }
+      TORONTO: { price: 36.00, label: "TORONTO" },
+      DUBLIN: { price: 39.00, label: "DUBLIN" },
+      MILANO: { price: 39.00, label: "MILANO" },
+      ROMA: { price: 39.00, label: "ROMA" },
+      PLUSHONE: { price: 59.00, label: "PLUS HONEYCOMB" }
+    };
+    const plisePrice2026 = {
+      DIAMOND: 26.00,
+      BLACKOUT: 46.00,
+      TULLE: 25.00,
+      LUND: 33.00,
+      NORA: 33.00,
+      HANKO: 33.00,
+      ETNA: 36.00,
+      RIO: 40.00,
+      RANDERS: 48.00,
+      HONEYCOM: 56.00,
+      LIZBON: 40.00,
+      TORONTO: 34.00,
+      DUBLIN: 37.00,
+      MILANO: 37.00,
+      ROMA: 37.00,
+      PLUSHONE: 56.00,
+      clip_profile: 3.00,
+      tape_profile: 3.00
     };
     const pliseExtras = {
-      clip_profile: { value: 3.15, label: "Цял профил + клипсове (+3.15 €/m²)" },
-      tape_profile: { value: 3.15, label: "Цял профил + двойнозалепващо (+3.15 €/m²)" }
+      clip_profile: { value: 3.00, label: "Цял профил + клипсове (+3.00 €/m²)" },
+      tape_profile: { value: 3.00, label: "Цял профил + двойнозалепващо (+3.00 €/m²)" }
     };
     // Цени за перде (2027)
         const perdeSeries = {
@@ -2932,14 +2985,28 @@ ${itemsList}
       });
       table.innerHTML = html;
     }
+    function pliseIncrease(price2026, price2027) {
+      if (typeof price2026 !== "number" || !price2026 || !isFinite(price2027)) return { text: "—", cls: "" };
+      const pct = ((price2027 - price2026) / price2026) * 100;
+      if (pct > 5.0001) return { text: "↑ " + pct.toFixed(2) + "%", cls: "plise-up plise-up-over", title: "Над ставката 5%" };
+      if (pct < 4.9999) return { text: "↓ " + pct.toFixed(2) + "%", cls: "plise-up plise-up-under", title: "Под ставката 5%" };
+      return { text: pct.toFixed(2) + "%", cls: "plise-up", title: "Равно на ставката 5%" };
+    }
+    function pliseCompareRow(label, price2026, price2027) {
+      const rate = (price2026 * 1.05).toFixed(2);
+      const increase = pliseIncrease(price2026, price2027);
+      return `<tr><td>${label}</td><td>${price2026.toFixed(2)}</td><td>${rate}</td><td class="plise-price-2027">${price2027.toFixed(2)}</td><td class="${increase.cls}" title="${increase.title || ""}">${increase.text}</td></tr>`;
+    }
     function updatePlisePriceTable() {
       const table = document.getElementById("plise-price-table");
       if (!table) return;
-      let html = "<tr><th>Серия</th><th>Цена (€)</th><th>Ед.</th><th>Срок</th></tr>";
+      let html = "<tr><th>Серия</th><th>Цена 2026</th><th>ставка (2026 + 5%)</th><th>Цена евро 2027</th><th>процентно отношение спрямо ставката за 2027 година</th></tr>";
       Object.keys(pliseSeries).forEach(key => {
         const s = pliseSeries[key];
-        html += `<tr><td>${s.label}</td><td>${s.price.toFixed(2)}</td><td>m²</td><td>7-10 р.дни</td></tr>`;
+        html += pliseCompareRow(s.label, plisePrice2026[key], s.price);
       });
+      html += pliseCompareRow("Цял профил + клипсове", plisePrice2026.clip_profile, pliseExtras.clip_profile.value);
+      html += pliseCompareRow("Цял профил + двойнозалепващо", plisePrice2026.tape_profile, pliseExtras.tape_profile.value);
       table.innerHTML = html;
     }
          const singleWhite = [
