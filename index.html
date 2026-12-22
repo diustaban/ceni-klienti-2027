@@ -1336,8 +1336,8 @@
             </select>
             <input type="text" id="roletni-notes" class="calc-notes" placeholder="Бележки / Номер на плат (по избор)">
             <div class="calc-checkboxes">
-              <label><input type="checkbox" class="roletni-extra" value="box_closed">Затворена кутия (+4.79 €/л.м.)</label>
-              <label><input type="checkbox" class="roletni-extra" value="box_fabric">Кутия с плат (+14.11 €/л.м.)</label>
+              <label><input type="checkbox" class="roletni-extra" value="box_closed">Затворена кутия (+4.80 €/л.м.)</label>
+              <label><input type="checkbox" class="roletni-extra" value="box_fabric">Кутия с плат (+14.20 €/л.м.)</label>
               <label><input type="radio" name="roletni-jumbo" class="roletni-extra" value="jumbo38">Джъмбо механизъм 38mm (+4.79 €/л.м.)</label>
               <label><input type="radio" name="roletni-jumbo" class="roletni-extra" value="jumbo47">Джъмбо механизъм 47mm (+7.12 €/л.м.)</label>
               <label><input type="checkbox" class="roletni-extra" value="chain_metal">Метална верижка (+3.59 €/бр)</label>
@@ -1369,7 +1369,7 @@
           Минимална ширина: 100 см | Минимална височина: 200 см<br>
           Закръгляне: нагоре до 10 см<br>
           При височина >200 см и ширина >140 см → ширина = 200 см<br>
-          Затворена кутия: +4.79 €/л.м. | Кутия с плат: +14.11 €/л.м.<br>
+          Затворена кутия: +4.80 €/л.м. | Кутия с плат: +14.20 €/л.м.<br>
           Джъмбо механизъм (38mm): +4.79 €/л.м. | (47mm): +7.12 €/л.м.<br>
           Метална верижка: +3.59 €/бр
         </div>
@@ -1431,8 +1431,8 @@
             </select>
             <input type="text" id="day-night-notes" class="calc-notes" placeholder="Бележки / Номер на плат (по избор)">
             <div class="calc-checkboxes">
-              <label><input type="checkbox" class="day-night-extra" value="box_closed">Затворена кутия (+4.79 €/л.м.)</label>
-              <label><input type="checkbox" class="day-night-extra" value="box_fabric">Кутия с плат (+14.11 €/л.м.)</label>
+              <label><input type="checkbox" class="day-night-extra" value="box_closed">Затворена кутия (+4.80 €/л.м.)</label>
+              <label><input type="checkbox" class="day-night-extra" value="box_fabric">Кутия с плат (+14.20 €/л.м.)</label>
               <label><input type="radio" name="day-night-jumbo" class="day-night-extra" value="jumbo38">Джъмбо механизъм 38mm (+4.79 €/л.м.)</label>
               <label><input type="radio" name="day-night-jumbo" class="day-night-extra" value="jumbo47">Джъмбо механизъм 47mm (+7.12 €/л.м.)</label>
               <label><input type="checkbox" class="day-night-extra" value="chain_metal">Метална верижка (+3.59 €/бр)</label>
@@ -1464,7 +1464,7 @@
           Минимална ширина: 100 см | Минимална височина: 200 см<br>
           Закръгляне: нагоре до 10 см<br>
           При височина >200 см и ширина >140 см → ширина = 200 см<br>
-          Затворена кутия: +4.79 €/л.м. | Кутия с плат: +14.11 €/л.м.<br>
+          Затворена кутия: +4.80 €/л.м. | Кутия с плат: +14.20 €/л.м.<br>
           Джъмбо механизъм (38mm): +4.79 €/л.м. | (47mm): +7.12 €/л.м.<br>
           Метална верижка: +3.59 €/бр
         </div>
@@ -1532,8 +1532,8 @@
             <button onclick="calculateDoubleRolo()" style="width:100%;max-width:300px;">Изчисли</button>
           </div>
           <div class="calc-checkboxes" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px 0;">
-            <label><input type="checkbox" class="double-rolo-extra" value="box_closed">Затворена кутия (+4.79 €/л.м.)</label>
-            <label><input type="checkbox" class="double-rolo-extra" value="box_fabric">Кутия с плат (+14.11 €/л.м.)</label>
+            <label><input type="checkbox" class="double-rolo-extra" value="box_closed">Затворена кутия (+4.80 €/л.м.)</label>
+            <label><input type="checkbox" class="double-rolo-extra" value="box_fabric">Кутия с плат (+14.20 €/л.м.)</label>
             <label><input type="radio" name="double-rolo-jumbo" class="double-rolo-extra" value="jumbo38">Джъмбо механизъм 38mm (+4.79 €/л.м.)</label>
             <label><input type="radio" name="double-rolo-jumbo" class="double-rolo-extra" value="jumbo47">Джъмбо механизъм 47mm (+7.12 €/л.м.)</label>
             <label><input type="checkbox" class="double-rolo-extra" value="chain_metal">Метална верижка (+3.59 €/бр)</label>
@@ -2599,8 +2599,8 @@ ${itemsList}
       return map[k] || k;
     }
     const roletniExtras = {
-      box_closed: { value: 4.79, type: "per_meter", label: "Затворена кутия (+4.79 €/л.м.)" },
-      box_fabric: { value: 14.11, type: "per_meter", label: "Кутия с плат (+14.11 €/л.м.)" },
+      box_closed: { value: 4.80, type: "per_meter", label: "Затворена кутия (+4.80 €/л.м.)" },
+      box_fabric: { value: 14.20, type: "per_meter", label: "Кутия с плат (+14.20 €/л.м.)" },
       jumbo38: { value: 4.79, type: "per_meter", label: "Джъмбо механизъм 38mm (+4.79 €/л.м.)" },
       jumbo47: { value: 7.12, type: "per_meter", label: "Джъмбо механизъм 47mm (+7.12 €/л.м.)" },
       chain_metal: { value: 3.59, type: "per_piece", label: "Метална верижка (+3.59 €/бр)" }
