@@ -2997,6 +2997,21 @@ ${itemsList}
       kugel: { price: 30.50, label: "KUGEL" },
       bern_series: { price: 59.00, label: "BERN SERIES" }
     };
+    // Менюто и ценовата таблица ползват различни ключове за една и съща серия.
+    function normDayNightSeriesKey(key) {
+      const map = {
+        eco: "eco_series", modern: "modern_d_cor_series",
+        charm_ge: "charm_ge_series", charm_gk: "charm_gk_series", charm_as: "charm_as_series",
+        eden: "eden_seri_si", imagine: "imagine_seri_si", smart: "smart_seri_si",
+        montaro: "montaro_series", bamboo_curtain: "bamboo_bc_series", passion: "passion_seri_si",
+        baskili_duz: "bsk_zebra_d_z", baskili_td: "bsk_zebra_td_seri_si", baskili_pls: "bsk_zebra_pls_seri_si",
+        urban: "urban_series", rare: "rare_series", keten_craft: "keten_crarft_series",
+        new_wave: "new_wave_series", pearl: "pearl_seri_si", raw: "raw_series", naturel: "naturel_series",
+        tiffany: "tiffany_series", pirilti: "pirilti_series", best: "best_series", blackout: "blackout_series",
+        keten_baskili_pls: "keten_baskili_pls_serisi", silhouette: "bern_series"
+      };
+      return map[key] || key;
+    }
     const dayNightPrice2026 = {
       eco_series: 19.00,
       charm_ge_series: 21.00,
@@ -3123,9 +3138,10 @@ ${itemsList}
       nd: { price: 37.00, label: "ND" },
       dj: { price: 37.00, label: "DJ" },
       sm: { price: 37.00, label: "SM" },
-      br: { price: 47.00, label: "JP/Brilliant (цв.печат)" },
+      br: { price: 37.00, label: "BR" },
       mc: { price: 42.00, label: "MC (тесни платове)" },
-      smf: { price: 42.00, label: "SMF" }
+      smf: { price: 42.00, label: "SMF" },
+      jp: { price: 47.00, label: "JP VERDUO (цв.печат)" }
     };
     
         ;
@@ -4302,7 +4318,7 @@ ${itemsList}
         }
       }
       
-      const series = dayNightSeries[seriesKey];
+      const series = dayNightSeries[normDayNightSeriesKey(seriesKey)];
       if (!series) {
         showCalcError(res, "Невалидна серия.");
         return;
